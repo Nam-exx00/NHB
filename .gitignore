@@ -1,0 +1,7 @@
+# Builded Results
+*.out
+*.nhb
+
+# Builder Self
+*.exe
+*.pdb

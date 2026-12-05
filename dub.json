@@ -1,0 +1,7 @@
+{
+    "name": "nhb",
+    "authors": ["Nam_exx00"],
+    "copyright": "Copyright Nam_exx00",
+    "license": "Apache-2.0",
+    "dflags": ["-boundscheck=on"]
+}
