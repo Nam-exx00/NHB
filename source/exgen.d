@@ -16,12 +16,15 @@ ubyte[] genex(string text, string[string] consts = new string[string]) {
     ubyte[]      result;
     uint[string] undefs;
 
-    void check() { 
+    void check() {
+        string[] removed;
         foreach (key, value; undefs) if (key in consts) {
-            auto genned = genex("goto " ~ consts[key]);
-            result = result[0..value] ~ genned ~ result[value+genned.length..$];
-            undefs.remove(key);
+            auto genned = get(consts[key], value.to!string);
+            result[value]   = genned[0];
+            result[value+1] = genned[1];
+            removed        ~= key;
         }
+        foreach (label; removed) undefs.remove(label);
     }
 
     auto lines = text.splitLines;
@@ -39,8 +42,11 @@ ubyte[] genex(string text, string[string] consts = new string[string]) {
                     consts[consts.get(argv[1].strip, argv[1].strip)] = consts.get(argv[2].strip, argv[2].strip);
                     break;
                 case "goto":
-                    try result ~=      get(consts[argv[1].strip], consts["there"]);
-                    catch (RangeError) undefs[argv[1].strip] = consts["there"].to!uint;
+                    try result ~= get(consts[argv[1].strip], consts["there"]);
+                    catch (RangeError) {
+                        undefs[argv[1].strip] = consts["there"].to!uint;
+                        result ~= [0, 0];
+                    }
                     break;
                 default:
                     auto opcode = consts.get(argv[0].strip, argv[0].strip);

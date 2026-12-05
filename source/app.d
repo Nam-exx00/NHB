@@ -23,7 +23,7 @@ string exec(string[] arr) {
     else while (arr.length) {
         if (arr[0] == "version") {
             return
-                "NHB Snapshot 20261206-00\n" ~
+                "NHB Snapshot 20261206-01\n" ~
                 "Copyright Nam_exx00\n" ~
                 "\n" ~
                 "Repository: https://github.com/Nam-exx00/NHB\n";
