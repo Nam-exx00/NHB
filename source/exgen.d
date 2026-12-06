@@ -60,8 +60,8 @@ ubyte[] genex(string text, string[string] consts = new string[string]) {
                         case Type.Inst:
                             op = insts[opcode];
                             rd = consts.get(argv[1].strip, argv[1].strip).conv;
-                            rs = consts.get(argv[2].strip, argv[2].strip).conv;
-                            ri = consts.get(argv[3].strip, argv[3].strip).conv;
+                            ri = consts.get(argv[2].strip, argv[2].strip).conv;
+                            rs = consts.get(argv[3].strip, argv[3].strip).conv;
                             break;
                         case Type.Mrx:
                             op = insts["mrx"];
