@@ -27,6 +27,6 @@ ubyte[string] mras = [
 ubyte[string] mrws = [
     "non": 0x0,
     "we":  0x1,
-    "int": 0x2,
+    "sys": 0x2,
     "wit": 0x3
 ];
