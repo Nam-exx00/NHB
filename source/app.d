@@ -56,7 +56,7 @@ void main(string[] args) {
         len = args.length - 1;
         std.stdio.writeln(exec(args[1..$]));
     } catch (Throwable e) {
-        std.stdio.stderr.writeln("Esyeat Assembler Run Failed: " ~ e.msg);
+        std.stdio.stderr.writeln("NHB Run Failed: " ~ e.msg);
         debug throw e;
     }
 }

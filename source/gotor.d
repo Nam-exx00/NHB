@@ -1,4 +1,4 @@
-module gotoer;
+module gotor;
 
 import exgen;
 import std.conv;
